@@ -1,8 +1,10 @@
 
+import { form1 } from "./formuler.js";
+
 function affichage(resultat) {
 
     let card = document.getElementById("cards");
-    card.replaceChildren()
+   
    
     card.className = "flex flex-wrap gap-6 p-4";
 
@@ -102,66 +104,58 @@ function affichage(resultat) {
         article.appendChild(divBtn);
 
         card.appendChild(article);
+        statique()
+    
     });
-    // supprimer()
+   
+  
 }
 let plants=[]
 async function getData(){
     try{
          let res=await  fetch("./plants.json")
          let data= await res.json()
-         console.log(data)
-         affichage(data.plants)
+         plants=[...data.plants]
          let tri=document.getElementById("tri-option")
-       
         tri.addEventListener("change", ()=>{
             let motTri=tri.value
             console.log(motTri)
             if(motTri==="Prix croissante"){
                 console.log("yes")
                     
-                     let triCroissante=data.plants.sort((a,b)=>{
-                        return a.price-b.price})
+                     let triCroissante=plants.sort((a,b)=>a.price-b.price)
                      console.log(triCroissante)
                         affichage(triCroissante)
                       }
             if(motTri==="Prix décroissant"){
                 console.log("yes")
-                let triDeCroissante=data.plants.sort((a,b)=>{
-                    return b.price-a.price
-                })
+                let triDeCroissante=plants.sort((a,b)=> b.price-a.price)
                 affichage(triDeCroissante)
             }
             if(motTri==="Quantité croissante"){
                 console.log("yes")
-                let triQuntiteCroissante=data.plants.sort((a,b)=>{
-                return a.quantity-b.quantity
-            })
+                let triQuntiteCroissante=plants.sort((a,b)=>a.quantity-b.quantity)
             affichage(triQuntiteCroissante)
             }
             if(motTri==="Quantité décroissante"){
-                let triQuntiteDecroissante=data.plants.sort((a,b)=>{
-                    return b.quantity-a.quantity
-                })
+                let triQuntiteDecroissante=plants.sort((a,b)=>b.quantity-a.quantity)
                 affichage(triQuntiteDecroissante)
             }
             if(motTri==="Nom A - Z"){
                 console.log("yes")
-                let TriNameCroissante=data.plants.sort((a, b) => {
-                    return a.name.localeCompare(b.name)})
+                let TriNameCroissante=plants.sort((a, b) => a.name.localeCompare(b.name))
                 console.log(TriNameCroissante)
                 affichage(TriNameCroissante)
 
             }
             if(motTri==="Nom Z - A"){
                 console.log("yes")
-                let triNameDecroissante=data.plants.sort((a,b)=>{
-                    return b.name.localeCompare(a.name)
-                })
+                let triNameDecroissante=plants.sort((a,b)=>b.name.localeCompare(a.name))
                 affichage(triNameDecroissante)
             }
             else{
-                affichage(data.plants)
+                affichage(plants)
+              
             }
 
         })
@@ -169,21 +163,44 @@ async function getData(){
         recherch.addEventListener("input",()=>{
             let mot=recherch.value.toLowerCase()
             console.log(mot)
-            let Serche=data.plants.filter(el=>{
+            let Serche=plants.filter(el=>{
                 return el.name.toLowerCase().includes(mot) || el.scientificName.toLowerCase().includes(mot)
             })
-            affichage(Serche)
+            if(Serche.length>0){
+                console.log("trouve")
+                  affichage(Serche)
+               
+            }
+            else{
+                let cart=document.getElementById("cards")
+                cart.textContent=""
+                let p=document.createElement("p")
+                 p.className=" w-full flex justify-center font-bold text-[40px]  text-red-500 bg-sky-50 h-80 items-center "
+                p.textContent+="pas trouve"
+               
+                cart.appendChild(p)
+                
+            }
+          
+         
         })
          let slectd=document.getElementById("Selection")
         slectd.addEventListener("change",()=>{
             let motSlectd=slectd.value.toLowerCase()
-            let SilctdFiltrge=data.plants.filter(el=>{
+            let SilctdFiltrge=plants.filter(el=>{
                 return el.category.toLowerCase()===motSlectd
             })
+            
             affichage(SilctdFiltrge)
+            
+          
+       
         })
-        plants=data.plants
-        console.log(plants)
+      
+        affichage(plants)
+         console.log(plants)
+         
+         
     }
     catch(e){
         console.log("error:"+e)
@@ -192,27 +209,25 @@ async function getData(){
    
 }
 
-async function statique(){
-    console.log(plants)
-    try{
+ function statique(){
+   
+    
         let prix=document.getElementById("prix")
-        let res=await fetch("./plants.json")
-        let data=await res.json()
-        let planet=data.plants
+     
    
         
-        console.log(planet)
-        let prixTotal=planet.reduce((acc,ele)=>{
+
+        let prixTotal=plants.reduce((acc,ele)=>{
           return acc+ele.price*ele.quantity
         },0)
        
         console.log(prixTotal)
         prix.textContent=prixTotal +" DH"
         let nombreTotal=document.getElementById("nomberReference")
-        let total=planet.length
+        let total=plants.length
         nombreTotal.textContent=total
         let category=document.getElementById("categories")
-        let nombreCetgores=planet.reduce((acc,ele)=>{
+        let nombreCetgores=plants.reduce((acc,ele)=>{
             return acc+ele.quantity
         },0)
         category.textContent=nombreCetgores
@@ -220,13 +235,7 @@ async function statique(){
         console.log(total)
         
     }
-    catch(e){
-        console.log("error"+e)
-    }
-  
-    
-   
-}
+
 let modl = document.getElementById("modal");
 function modal() {
     let ajouter = document.getElementById("Ajouter");
@@ -236,12 +245,15 @@ function modal() {
 
     ajouter.addEventListener("click", () => {
         console.log("yes");
+       
+       
+    
         modl.showModal(); 
+        form1
          annuler.addEventListener("click",()=>{
         modl.close()
     })
     });
-  
 }
 function ajouter(){
         let nv_plant={
@@ -259,70 +271,101 @@ function ajouter(){
     affichage(plants)
     modl.close()
 }
-function modalMdificartion(){
-    let cart=document.getElementById("cards")
-    let annuler=document.getElementById("closeModal")
-    let Ajouter=document.getElementById("BtnAjouter")
+
+
+let idModif = null;
+
+function modalMdificartion() {
+    let cart = document.getElementById("cards");
+    let annuler = document.getElementById("closeModal");
+    let Ajouter = document.getElementById("BtnAjouter");
+
     
-    cart.addEventListener("click",(e)=>{
-        if(e.target.classList.contains("modifer")){
-            console.log("click modifer")
-            Ajouter.textContent="Modifier"
-            let id=e.target.dataset.id
-            let plante=plants.find(el=>el.id===id)
-            document.getElementById("nom").value=plante.name
-            document.getElementById("scientificName").value=plante.scientificName
-            document.getElementById("category").value=plante.category
-            document.getElementById("quantity").value=plante.quantity
-            document.getElementById("price").value=plante.price
-            modl.showModal()
-            Ajouter.addEventListener("click",()=>{
-                let plante=plants.find(el=>el.id===id)
-                if(plante){
-                    plante.name=document.getElementById("nom").value
-                    plante.scientificName= document.getElementById("scientificName").value
-                    plante.category=document.getElementById("category").value
-                    plante.quantity=  document.getElementById("quantity").value
-                    plante.price=document.getElementById("price").value
-                    affichage(plants)
-                }
-            })
+    cart.addEventListener("click", (e) => {
+
+        if (e.target.classList.contains("modifer")) {
+
+            idModif = e.target.dataset.id;
+
+            let plante = plants.find(el => el.id === idModif);
+
+            if (plante) {
+
+                document.getElementById("nom").value = plante.name;
+                document.getElementById("scientificName").value = plante.scientificName;
+                document.getElementById("category").value = plante.category;
+                document.getElementById("quantity").value = plante.quantity;
+                document.getElementById("price").value = plante.price;
+
+                Ajouter.textContent = "Modifier";
+
+                modl.showModal();
+            }
         }
-        annuler.addEventListener("click",()=>{
-            modl.close()
-        })    
-    })
+    });
+
+    Ajouter.addEventListener("click", (e) => {
+
+      
+
+            let plante = plants.find(el => el.id === idModif);
+
+            if (plante) {
+
+                plante.name = document.getElementById("nom").value;
+                plante.scientificName = document.getElementById("scientificName").value;
+                plante.quantity = Number(document.getElementById("quantity").value);
+                plante.category = document.getElementById("category").value;
+                plante.price = Number(document.getElementById("price").value);
+
+                affichage(plants);
+
+                modl.close();
+
+               
+            }
+        
+    });
+
+    annuler.addEventListener("click", () => {
+        modl.close();
+      
+    });
 }
+
+
+
 let Ajouter=document.getElementById("BtnAjouter")
+Ajouter.type="button"
 Ajouter.addEventListener("click",ajouter)
 function Supprimer(){
     let card=document.getElementById("cards")
 
         card.addEventListener("click",(e)=>{
-            console.log("click")
+         
            if(e.target.classList.contains("supprimer")){
+            console.log("yes")
                 let id=e.target.dataset.id
                 console.log(id)
-                let elementSuprimer=plants.find(el=>el.id===id)
+                let elementSuprimer=plants.findIndex(el=>el.id===id)
                 console.log(elementSuprimer)
-                if(confirm("est que vous confirme suprrimer cet planet")){
+                if(confirm("veulez vous confirmer supprimer cet plant?")){
+                if(elementSuprimer>-1){
                     plants.splice(elementSuprimer,1)
+                    console.log(plants.length)
+                   
+                  
                     affichage(plants)
+                  
+                    
                 }
            }
-        })
+        }})
 }
 
-
-Supprimer()
 
 modal();
 modalMdificartion()
 ajouter()
-
-
+Supprimer()
 getData()
-statique()
-
-
-
