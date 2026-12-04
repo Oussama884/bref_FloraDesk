@@ -44,13 +44,13 @@ async function meteo () {
                 if(temperature_2m>30){
                     
                     paragrapsh.textContent=" Évitez le soleil aux heures chaudes et buvez beaucoup d'eau."
-                    paragrapsh.className="text-[50px] font-bold text-red-400 "
+                    paragrapsh.className="text-[20px] font-bold text-red-400 "
                     condition.replaceChildren()
                     condition.appendChild(paragrapsh)
                 }
                 else if(temperature<10){
                     paragrapsh.textContent="Habillez-vous chaudement et évitez les longues expositions au froid"
-                    paragrapsh.className="text-[50px] font-bold text-red-400 "
+                    paragrapsh.className="text-[20px] font-bold text-red-400 "
                     condition.replaceChildren()
                     condition.appendChild(paragrapsh)
 
@@ -59,7 +59,7 @@ async function meteo () {
                 else if(rain===0){
                   
                     paragrapsh.textContent="Faible risque de pluie, profitez de vos activités extérieures"
-                    paragrapsh.className="text-[50px] font-bold text-red-400 "
+                    paragrapsh.className="text-[20 px] font-bold text-red-400 "
                     condition.replaceChildren()
                     condition.appendChild(paragrapsh)
                 }
@@ -82,10 +82,10 @@ async function meteo () {
         catch(e){
             console.log("error"+e)
             Swal.fire({
-                icon: "error",
-                title: "Oops...",
-                text: "le ville se trouve pas",
-                footer: "<a href=\"#\">Why do I have this issue?</a>"
+                icon:"error",
+                title:"Oops...",
+                text:"le ville se trouve pas",
+                footer:"<a href=\"#\">Why do I have this issue?</a>"
               });
         
       

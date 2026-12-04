@@ -221,7 +221,7 @@ async function getData(){
           return acc+ele.price*ele.quantity
         },0)
        
-        console.log(prixTotal)
+    
         prix.textContent=prixTotal +" DH"
         let nombreTotal=document.getElementById("nomberReference")
         let total=plants.length
@@ -232,11 +232,11 @@ async function getData(){
         },0)
         category.textContent=nombreCetgores
         
-        console.log(total)
+    
         
     }
 
-let modl = document.getElementById("modal");
+const modl = document.getElementById("modal");
 function modal() {
     let ajouter = document.getElementById("Ajouter");
   

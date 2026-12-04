@@ -1,7 +1,7 @@
  export function form1(){
 
 let inputs=document.querySelectorAll(".input-form")
-console.log(inputs)
+
 inputs.forEach(input=>{
     input.addEventListener("input",()=>{
         console.log(input.value)
