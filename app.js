@@ -256,7 +256,9 @@ function modal() {
     });
 }
 function ajouter(){
-    let Ajouter=document.getElementById("BtnAjouter")
+    const Ajouter=document.getElementById("BtnAjouter")
+  
+   
     Ajouter.addEventListener("click",()=>{
         let nv_plant={
             id:"plt-"+new Date(),
@@ -275,7 +277,7 @@ function ajouter(){
         modl.close()
         Swal.fire({
             title: "Succès !",
-            text: "operation est succès",
+            text: "operation ete supprimer a succès",
             icon: "success",
             confirmButtonText: "OK"
         })
@@ -292,8 +294,8 @@ let idModif = null;
 function modalMdificartion() {
     let cart = document.getElementById("cards");
     let annuler = document.getElementById("closeModal");
-    let Ajouter = document.getElementById("BtnAjouter");
-
+    const Modifer = document.getElementById("Modifer");
+   
     
     cart.addEventListener("click", (e) => {
 
@@ -311,15 +313,14 @@ function modalMdificartion() {
                 document.getElementById("quantity").value = plante.quantity;
                 document.getElementById("price").value = plante.price;
 
-                Ajouter.textContent = "Modifier";
-                Ajouter.id="modifer"
+               
 
                 modl.showModal();
             }
         }
     });
 
-    Ajouter.addEventListener("click", (e) => {
+    Modifer.addEventListener("click", (e) => {
 
       
 
@@ -338,7 +339,7 @@ function modalMdificartion() {
                 modl.close();
                 Swal.fire({
                     title: "Succès !",
-                    text: " operation est succès",
+                    text: " operation ete modifer a succès",
                     icon: "success",
                     confirmButtonText: "OK"
                 })
