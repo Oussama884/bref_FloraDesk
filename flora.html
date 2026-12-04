@@ -5,6 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" 
+    integrity="sha512-QeR2VH+lsBE5LSAe1Q5EnTBbe7XTBubt8dG93Y7gidSgdMCr8nVqKcfKAMyN96SV8KDbZVTDXChatu5G2KQGzg=="
+     crossorigin="anonymous" referrerpolicy="no-referrer">
 </head>
 <body>
     <nav class="flex flex-col md:flex-row justify-between m-5 ">
@@ -72,7 +75,15 @@
         <div class="flex items-center gap-3">
           <span class="text-5xl">☀️</span>
           <h2 id="température" class="text-6xl font-bold text-stone-800">--°C</h2>
+       
+        
+
         </div>
+        <div
+id="loader"
+class="w-10 hidden
+h-10 border-4 border-t-blue-500 border-gray-300 rounded-full animate-spin"
+></div>
   
       </div>
   
@@ -91,10 +102,6 @@
           <p id="rain" class="text-xl font-bold mt-2">-- %</p>
         </div>
   
-        <!-- <div class="flex-1 min-w-[120px] bg-white rounded-lg p-4">
-          <p class="text-sm text-stone-500">💧 Humidité</p>
-          <p class="text-xl font-bold mt-2">-- %</p>
-        </div> -->
   
       </div>
   
@@ -102,21 +109,40 @@
   </section>
   
         <section class=" statistique flex     flex-col md:flex-row   justify-between m-8 gap-4">
-            <article class="border-[3px] border-solid w-90 h-30 rounded-xl border-gray-100" >
-                <div class="p-6  flex flex-col gap-4">
-                    <p class="font-medium text-[14px]"> Nombre de références</p>
+            <article class="border-[3px] border-solid w-90 h-40 rounded-xl border-gray-100 " >
+                <div class="p-10  flex flex-col gap-8">
+                    <div class="flex justify-between">
+                        <p class="font-bold text-[20px]"> Nombre de références   </p>
+                        <i class="fa-solid fa-house text-green-800 p-2" ></i>
+                    </div>
+                    
                     <p id="nomberReference" class="text-[14px] font-bold">6 <span class="font-light" > références</span></p>
                 </div>
+
+
+                
             </article>
-            <article  class="border-[3px] border-solid w-90 h-30 rounded-xl border-gray-100">
-                <div class="p-6 flex flex-col gap-4">
-                    <p class="font-medium text-[14px]">Quantité totale en stock</p>
+            <article  class="border-[3px] border-solid w-90 h-40 rounded-xl border-gray-100">
+                <div class="p-10 flex flex-col gap-8">
+                    <div class="flex justify-between">
+                        <p class="font-bold text-[20px]">Quantité totale en stock</p>
+                        <i class="fa-solid fa-suitcase p-2 text-green-800"></i>
+
+                      
+
+
+                    </div>
+                    
                     <p id="categories" class=" text-[14px] font-bold">99 <span class="font-light"> plantes</span></p>
                  </div>
             </article>
-            <article  class="border-[3px] border-solid w-90 h-30 rounded-xl border-gray-100">
-                <div class="p-6 flex flex-col gap-4">
-                <p class="font-medium text-[14px]">Valeur totale de l’inventaire (DH)</p>
+            <article  class="border-[3px] border-solid w-90 h-40 rounded-xl border-gray-100">
+                <div class="p-8 flex flex-col gap-8">
+                    <div class="flex justify-between">
+                        <p class="font-bold text-[20px]">Valeur totale de l’inventaire (DH)</p>
+                        <i class="fa-solid fa-wallet text-green-800 p-2"></i>
+                    </div>
+                
                 <p id="prix" class="  text-[14px] font-bold">9 900 <span class="font-light "> DH</span>
                 </p>
             </div>
@@ -125,20 +151,19 @@
     </header>
     <main >
         <section class=" m-8">
-            <div class="flex flex-col md:flex-row  gap-10">
+            <div class="flex flex-col md:flex-row  gap-10 text-green-800 text-[30px]">
                 <p class="font-bold">Notre inventaire</p>
-                <p class="text-[#15803D]  rounded-xl w-20 bg-[#BAF7F0]">6 plantes</p>
             </div>
         </section>
-        <section class="flex flex-col md:flex-row m-8 gap-10 ">
+        <section class="flex flex-col md:flex-row md:w-full m-8 gap-10 ">
         <div class="">
      
 
-                <input id="serch"  type="text" placeholder="⌕ Rechercher une plante... " class="border-[2px] rounded-xl border-gray-200 w-60 md:w-250">
+                <input id="serch"  type="text" placeholder="⌕ Rechercher une plante... " class="border-[2px] rounded-xl border-gray-200 w-60 md:w-250 md:h-18" >
             
             </div>
             <div>
-                <select name="" id="Selection" class="border-[2px] rounded-xl border-gray-200 w-40 ">
+                <select name="" id="Selection" class="border-[2px] rounded-xl border-gray-200 md:w-90 md:h-18 ">
                     <option value="" class="font-light">tout les categories</option>
                     <option >Aromatique</option>
                     <option>Plante d'intérieur</option>
@@ -148,7 +173,7 @@
                 </select>
             </div>
             <div>
-                <select id="tri-option" class="border-[2px] rounded-xl border-gray-200 w-20>
+                <select id="tri-option" class="border-[2px] rounded-xl border-gray-200 md:w-90 md:h-18 >
                     <option value="">Trier par...</option>
                     <option >Selection par tri</option>
                     <option >Nom A - Z</option>
@@ -298,7 +323,7 @@ max-h-[90vh] overflow-y-auto shadow-2xl">>
         </section>
     </main>
 
-
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <script type="module"  src="app.js"> </script>
     <script type="module"  src="formuler.js"></script>
     <script src="meto.js"></script>

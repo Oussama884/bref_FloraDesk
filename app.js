@@ -3,7 +3,7 @@ import { form1 } from "./formuler.js";
 
 function affichage(resultat) {
 
-    let card = document.getElementById("cards");
+    const card = document.getElementById("cards");
    
    
     card.className = "flex flex-wrap gap-6 p-4";
@@ -256,20 +256,34 @@ function modal() {
     });
 }
 function ajouter(){
+    let Ajouter=document.getElementById("BtnAjouter")
+    Ajouter.addEventListener("click",()=>{
         let nv_plant={
-        id:"plt-"+new Date(),
-        name:document.getElementById("nom").value,
-        scientificName:document.getElementById("scientificName").value,
-        category:document.getElementById("category").value,
-        exposition:document.getElementById("exposition").value,
-        quantity:Number(document.getElementById("quantity").value),
-        price:Number(document.getElementById("price").value)
-    }
-    console.log(nv_plant)
-    plants.push(nv_plant)
-    console.log(plants)
-    affichage(plants)
-    modl.close()
+            id:"plt-"+new Date(),
+            name:document.getElementById("nom").value,
+            scientificName:document.getElementById("scientificName").value,
+            category:document.getElementById("category").value,
+            exposition:document.getElementById("exposition").value,
+            quantity:Number(document.getElementById("quantity").value),
+            price:Number(document.getElementById("price").value)
+        }
+        console.log(nv_plant)
+        plants.push(nv_plant)
+        console.log(plants)
+        affichage(plants)
+    
+        modl.close()
+        Swal.fire({
+            title: "Succès !",
+            text: "operation est succès",
+            icon: "success",
+            confirmButtonText: "OK"
+        })
+    
+
+    })
+      
+   
 }
 
 
@@ -298,6 +312,7 @@ function modalMdificartion() {
                 document.getElementById("price").value = plante.price;
 
                 Ajouter.textContent = "Modifier";
+                Ajouter.id="modifer"
 
                 modl.showModal();
             }
@@ -321,6 +336,13 @@ function modalMdificartion() {
                 affichage(plants);
 
                 modl.close();
+                Swal.fire({
+                    title: "Succès !",
+                    text: " operation est succès",
+                    icon: "success",
+                    confirmButtonText: "OK"
+                })
+            
 
                
             }
@@ -335,9 +357,7 @@ function modalMdificartion() {
 
 
 
-let Ajouter=document.getElementById("BtnAjouter")
-Ajouter.type="button"
-Ajouter.addEventListener("click",ajouter)
+
 function Supprimer(){
     let card=document.getElementById("cards")
 
@@ -349,21 +369,39 @@ function Supprimer(){
                 console.log(id)
                 let elementSuprimer=plants.findIndex(el=>el.id===id)
                 console.log(elementSuprimer)
-                if(confirm("veulez vous confirmer supprimer cet plant?")){
-                if(elementSuprimer>-1){
-                    plants.splice(elementSuprimer,1)
-                    console.log(plants.length)
-                   
-                  
-                    affichage(plants)
-                  
-                    
-                }
-           }
+                Swal.fire({
+                    title: 'Êtes-vous sûr ?',
+                    text: "Cette action est irréversible !",
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#3085d6',
+                    cancelButtonColor: '#d33',
+                    confirmButtonText: 'Oui, supprimer !',
+                    cancelButtonText: 'Annuler'
+                }).then(res=>{
+                    if(res.isConfirmed){
+                        console.log("yes est confirm")
+                        if(elementSuprimer>-1){
+                            console.log(elementSuprimer)
+                               plants.splice(elementSuprimer,1)
+                               affichage(plants)
+                               Swal.fire({
+                                title: "Succès !",
+                                text: "La plante a été supprimer avec succès",
+                                icon: "success",
+                                confirmButtonText: "OK"
+                            })
+                        
+                            console.log(plants.length)
+                        }
+                     
+                    }
+                })
+
+                
+      
         }})
 }
-
-
 modal();
 modalMdificartion()
 ajouter()
