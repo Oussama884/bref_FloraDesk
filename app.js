@@ -360,7 +360,6 @@ function modalMdificartion() {
 
 function Supprimer(){
     let card=document.getElementById("cards")
-
         card.addEventListener("click",(e)=>{
          
            if(e.target.classList.contains("supprimer")){

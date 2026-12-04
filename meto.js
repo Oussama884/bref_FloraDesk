@@ -12,8 +12,7 @@ async function meteo () {
                      loader.style.display="none"
 
                     const data=await res.json()
-                 
-                   
+             
                     console.log(data.results)
                     let  {name,latitude,longitude}=data.results[0]
                   
@@ -82,12 +81,18 @@ async function meteo () {
         }  
         catch(e){
             console.log("error"+e)
-        }
+            Swal.fire({
+                icon: "error",
+                title: "Oops...",
+                text: "le ville se trouve pas",
+                footer: "<a href=\"#\">Why do I have this issue?</a>"
+              });
+        
+      
+
+        console.log("ville pas trouve")
+     }
 }
 let btnRechrech=document.getElementById("Recherch_btn")
 
 btnRechrech.addEventListener("click",meteo)
-
-
-
-
